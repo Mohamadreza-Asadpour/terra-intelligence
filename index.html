@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>TERRA INTELLIGENCE — Global Earth Weather Platform</title>
+    <link
+      rel="canonical"
+      href="https://mmd-ai.com/projects/terra-intelligence/terra-intelligence.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://mmd-ai.com/projects/terra-intelligence/terra-intelligence.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="fa"
+      href="https://mmd-ai.com/projects/terra-intelligence-fa/terra-intelligence-fa.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://mmd-ai.com/projects/terra-intelligence/terra-intelligence.html"
+    />
+    <meta
+      name="description"
+      content="Portfolio demo by Mohammadreza Asadpour: TERRA INTELLIGENCE, a global earth weather and climate data platform concept."
+    />
+    <meta name="author" content="Mohammadreza Asadpour" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="TERRA INTELLIGENCE — Global Earth Weather Platform"
+    />
+    <meta
+      property="og:description"
+      content="Portfolio demo by Mohammadreza Asadpour: TERRA INTELLIGENCE, a global earth weather and climate data platform concept."
+    />
+    <meta
+      property="og:url"
+      content="https://mmd-ai.com/projects/terra-intelligence/terra-intelligence.html"
+    />
+    <meta
+      property="og:image"
+      content="https://mmd-ai.com/assets/images/terra-intelligence.webp"
+    />
+    <meta property="og:site_name" content="Mohammadreza Asadpour" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a
+      class="mmd-home-badge"
+      href="../../index.html"
+      title="Back to Mohammadreza Asadpour's portfolio"
+      ><span aria-hidden="true">&larr;</span><span>Home</span></a
+    >
+    <h1 class="sr-only">
+      TERRA INTELLIGENCE — Global Earth Weather Platform by Mohammadreza
+      Asadpour
+    </h1>
+    <!-- Loading Screen -->
+    <div
+      id="loader"
+      class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#030610]"
+    >
+      <div class="relative mb-8">
+        <div class="loader-ring"></div>
+        <div class="absolute inset-0 flex items-center justify-center">
+          <svg width="32" height="32" viewBox="0 0 40 40" class="text-cyan-400">
+            <circle
+              cx="20"
+              cy="20"
+              r="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1"
+              opacity="0.4"
+            />
+            <circle cx="20" cy="20" r="6" fill="currentColor" opacity="0.8" />
+          </svg>
+        </div>
+      </div>
+      <div class="text-cyan-400 text-[10px] tracking-[0.5em] mb-3 mono">
+        INITIALIZING
+      </div>
+      <div class="text-white text-2xl tracking-wider font-light">
+        TERRA INTELLIGENCE
+      </div>
+      <div
+        class="text-gray-500 text-[10px] mt-3 mono tracking-widest"
+        id="loader-text"
+      >
+        ESTABLISHING SATELLITE LINK
+      </div>
+      <div class="w-56 h-px bg-white/5 mt-6 overflow-hidden relative">
+        <div
+          id="loader-progress"
+          class="absolute inset-y-0 left-0 bg-cyan-400 transition-all duration-300"
+          style="width: 0%"
+        ></div>
+      </div>
+      <div class="text-[9px] mono text-gray-600 mt-2 tracking-wider">
+        <span id="loader-pct">0</span>% — LOADING EARTH TEXTURES
+      </div>
+    </div>
+
+    <!-- Globe Canvas -->
+    <div id="globe-container"></div>
+    <div
+      class="fixed inset-0 grid-overlay pointer-events-none z-[2] opacity-50"
+    ></div>
+
+    <!-- Top Navigation -->
+    <header
+      class="fixed top-0 left-0 right-0 z-30 px-3 md:px-6 py-3 flex items-center justify-between gap-3 pointer-events-none"
+    >
+      <div class="flex items-center gap-3 pointer-events-auto">
+        <div class="w-10 h-10 relative flex items-center justify-center">
+          <svg viewBox="0 0 40 40" class="w-full h-full">
+            <circle
+              cx="20"
+              cy="20"
+              r="18"
+              fill="none"
+              stroke="rgba(0,217,255,0.3)"
+              stroke-width="0.8"
+            />
+            <circle
+              cx="20"
+              cy="20"
+              r="13"
+              fill="none"
+              stroke="rgba(0,217,255,0.5)"
+              stroke-width="0.8"
+            />
+            <circle cx="20" cy="20" r="6" fill="rgba(0,217,255,0.8)" />
+            <path
+              d="M 4 20 L 36 20"
+              stroke="rgba(0,217,255,0.3)"
+              stroke-width="0.5"
+            />
+            <path
+              d="M 20 4 L 20 36"
+              stroke="rgba(0,217,255,0.3)"
+              stroke-width="0.5"
+            />
+          </svg>
+        </div>
+        <div>
+          <div
+            class="text-white font-medium text-sm tracking-[0.2em] leading-none"
+          >
+            TERRA
+          </div>
+          <div class="text-cyan-400 text-[9px] mono tracking-[0.35em] mt-1">
+            INTELLIGENCE
+          </div>
+        </div>
+      </div>
+      <div class="flex-1 max-w-xl pointer-events-auto relative">
+        <div class="glass rounded-full px-4 py-2 flex items-center gap-3">
+          <svg
+            class="w-4 h-4 text-cyan-400 flex-shrink-0"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+            />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search location, city, country..."
+            class="bg-transparent text-white text-sm flex-1 outline-none placeholder-gray-500 min-w-0"
+          />
+        </div>
+        <div
+          id="search-results"
+          class="absolute top-full mt-2 left-0 right-0 glass rounded-2xl overflow-hidden hidden max-h-80 overflow-y-auto z-50"
+        ></div>
+      </div>
+      <div class="flex items-center gap-2 pointer-events-auto">
+        <div
+          class="hidden md:flex status-pill rounded-full px-3 py-1.5 items-center gap-2 text-[10px]"
+        >
+          <div class="live-dot"></div>
+          <span class="mono tracking-wider">LIVE</span>
+        </div>
+        <div
+          class="glass rounded-full px-3 py-1.5 text-[10px] mono text-gray-400 hidden sm:block"
+        >
+          <span id="utc-time">--:--:-- UTC</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Desktop Left Panel -->
+    <aside
+      class="desktop-only fixed left-4 top-20 bottom-16 w-[400px] z-20 overflow-y-auto pointer-events-auto space-y-3 pr-1"
+    >
+      <div class="glass rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <div class="w-1 h-4 bg-cyan-400 rounded-full"></div>
+            <span class="text-[10px] mono tracking-[0.3em] text-gray-400"
+              >LOCATION ANALYSIS</span
+            >
+          </div>
+          <button
+            id="add-favorite-btn"
+            class="text-cyan-400 hover:text-cyan-300 transition p-1"
+            title="Add to favorites"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"
+              />
+            </svg>
+          </button>
+        </div>
+        <div id="location-info" class="mb-4">
+          <div
+            class="text-2xl font-light text-white tracking-tight"
+            id="location-name"
+          >
+            Select a location
+          </div>
+          <div class="text-gray-400 text-xs mt-1" id="location-region">
+            Click anywhere on Earth to begin analysis
+          </div>
+          <div
+            class="flex items-center gap-2 mt-2 text-[10px] mono text-gray-500 flex-wrap"
+          >
+            <span id="location-coords">--.----°, --.----°</span>
+            <span class="text-cyan-500/40">·</span>
+            <span id="location-time">--:-- LOCAL</span>
+            <span class="text-cyan-500/40">·</span>
+            <span id="location-pop">POP: —</span>
+          </div>
+        </div>
+        <div class="panel-divider"></div>
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-[10px] mono tracking-[0.3em] text-gray-400"
+            >CURRENT CONDITIONS</span
+          >
+          <span class="text-[10px] mono text-cyan-400" id="weather-condition"
+            >—</span
+          >
+        </div>
+        <div class="flex items-end gap-3 mb-3">
+          <div
+            class="text-6xl font-extralight text-white tracking-tighter leading-none"
+            id="temperature"
+          >
+            --
+          </div>
+          <div class="text-xl text-gray-400 mb-1">°C</div>
+          <div class="flex-1 flex justify-end">
+            <div id="weather-icon" class="w-16 h-16"></div>
+          </div>
+        </div>
+        <div class="text-xs text-gray-400 mb-4" id="weather-description">
+          Awaiting data transmission
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="bg-white/[0.03] rounded-lg p-2.5 border border-white/5">
+            <div class="text-[9px] mono text-gray-500 tracking-wider mb-1">
+              FEELS LIKE
+            </div>
+            <div class="text-base text-white" id="feels-like">--°</div>
+          </div>
+          <div class="bg-white/[0.03] rounded-lg p-2.5 border border-white/5">
+            <div class="text-[9px] mono text-gray-500 tracking-wider mb-1">
+              HUMIDITY
+            </div>
+            <div class="text-base text-white" id="humidity">--%</div>
+          </div>
+          <div class="bg-white/[0.03] rounded-lg p-2.5 border border-white/5">
+            <div class="text-[9px] mono text-gray-500 tracking-wider mb-1">
+              PRESSURE
+            </div>
+            <div class="text-base text-white" id="pressure">--</div>
+          </div>
+          <div class="bg-white/[0.03] rounded-lg p-2.5 border border-white/5">
+            <div class="text-[9px] mono text-gray-500 tracking-wider mb-1">
+              WIND
+            </div>
+            <div class="text-base text-white" id="wind-speed">--</div>
+            <div class="text-[9px] mono text-gray-500" id="wind-direction">
+              --
+            </div>
+          </div>
+          <div class="bg-white/[0.03] rounded-lg p-2.5 border border-white/5">
+            <div class="text-[9px] mono text-gray-500 tracking-wider mb-1">
+              UV INDEX
+            </div>
+            <div class="text-base text-white" id="uv-index">--</div>
+          </div>
+          <div class="bg-white/[0.03] rounded-lg p-2.5 border border-white/5">
+            <div class="text-[9px] mono text-gray-500 tracking-wider mb-1">
+              VISIBILITY
+            </div>
+            <div class="text-base text-white" id="visibility">--</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-2 mt-2">
+          <div class="bg-white/[0.03] rounded-lg p-3 border border-white/5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[9px] mono text-gray-500 tracking-wider"
+                >WIND VECTOR</span
+              ><span class="text-[9px] mono text-cyan-400" id="wind-cardinal"
+                >--</span
+              >
+            </div>
+            <div
+              class="relative w-full h-16 flex items-center justify-center wind-compass-bg rounded-full"
+            >
+              <div class="relative w-14 h-14">
+                <div
+                  class="absolute inset-0 rounded-full border border-cyan-500/20"
+                ></div>
+                <div
+                  class="absolute top-1/2 left-1/2 w-1 h-1 bg-cyan-400 rounded-full -translate-x-1/2 -translate-y-1/2"
+                ></div>
+                <div
+                  id="wind-arrow"
+                  class="absolute top-1/2 left-1/2 h-6 w-0.5 bg-gradient-to-t from-cyan-400 to-cyan-200 origin-bottom"
+                  style="transform: translate(-50%, -100%) rotate(0deg)"
+                ></div>
+              </div>
+              <div
+                class="absolute top-0 left-1/2 -translate-x-1/2 text-[8px] mono text-gray-500"
+              >
+                N
+              </div>
+              <div
+                class="absolute bottom-0 left-1/2 -translate-x-1/2 text-[8px] mono text-gray-500"
+              >
+                S
+              </div>
+              <div
+                class="absolute left-0 top-1/2 -translate-y-1/2 text-[8px] mono text-gray-500"
+              >
+                W
+              </div>
+              <div
+                class="absolute right-0 top-1/2 -translate-y-1/2 text-[8px] mono text-gray-500"
+              >
+                E
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white/[0.03] rounded-lg p-3 border border-white/5 mt-2">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[9px] mono text-gray-500 tracking-wider"
+              >AIR QUALITY INDEX</span
+            ><span class="text-[9px] mono px-1.5 py-0.5 rounded" id="aqi-label"
+              >--</span
+            >
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-2xl font-light text-white" id="aqi-value">--</div>
+            <div class="flex-1 h-1.5 bg-white/5 rounded-full overflow-hidden">
+              <div
+                class="h-full transition-all duration-500"
+                id="aqi-bar"
+                style="
+                  width: 0%;
+                  background: linear-gradient(
+                    90deg,
+                    #4aff8c,
+                    #ffd24a,
+                    #ff9d4a,
+                    #ff5466
+                  );
+                "
+              ></div>
+            </div>
+          </div>
+          <div class="text-[9px] mono text-gray-500 mt-2" id="aqi-detail">
+            PM2.5 — · PM10 — · O₃ —
+          </div>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-5">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-1 h-4 bg-amber-400 rounded-full"></div>
+          <span class="text-[10px] mono tracking-[0.3em] text-gray-400"
+            >CLIMATE INTELLIGENCE</span
+          >
+        </div>
+        <div class="mb-3">
+          <div class="text-[9px] mono text-gray-500 mb-1 tracking-wider">
+            CLASSIFICATION
+          </div>
+          <div class="text-base text-amber-400 font-medium" id="climate-name">
+            —
+          </div>
+          <div class="text-[10px] mono text-gray-500 mt-0.5" id="climate-code">
+            Köppen: —
+          </div>
+        </div>
+        <div
+          class="text-xs text-gray-400 leading-relaxed"
+          id="climate-description"
+        >
+          Climate analysis will appear once a location is selected.
+        </div>
+        <div class="grid grid-cols-3 gap-3 mt-4">
+          <div>
+            <div class="text-[9px] mono text-gray-500 tracking-wider mb-1">
+              TEMP RANGE
+            </div>
+            <div class="text-sm text-white mono" id="temp-range">--°/--°</div>
+          </div>
+          <div>
+            <div class="text-[9px] mono text-gray-500 tracking-wider mb-1">
+              RAIN (7D)
+            </div>
+            <div class="text-sm text-white mono" id="rainfall">--mm</div>
+          </div>
+          <div>
+            <div class="text-[9px] mono text-gray-500 tracking-wider mb-1">
+              SEASON
+            </div>
+            <div class="text-sm text-white mono" id="season">--</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-1 h-4 bg-cyan-400 rounded-full"></div>
+            <span class="text-[10px] mono tracking-[0.3em] text-gray-400"
+              >FAVORITE LOCATIONS</span
+            >
+          </div>
+          <span class="text-[9px] mono text-gray-500" id="favorites-count"
+            >0</span
+          >
+        </div>
+        <div id="favorites-list" class="space-y-1.5">
+          <div class="text-xs text-gray-500 text-center py-2">
+            No saved locations
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Desktop Right Panel -->
+    <aside
+      class="desktop-only fixed right-4 top-20 bottom-16 w-[400px] z-20 overflow-y-auto pointer-events-auto space-y-3 pr-1"
+    >
+      <div class="glass rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-1 h-4 bg-cyan-400 rounded-full"></div>
+            <span class="text-[10px] mono tracking-[0.3em] text-gray-400"
+              >HOURLY FORECAST</span
+            >
+          </div>
+          <span class="text-[9px] mono text-cyan-400">NEXT 12H</span>
+        </div>
+        <canvas
+          id="hourly-chart"
+          width="700"
+          height="180"
+          class="w-full mb-3"
+          style="height: 90px"
+        ></canvas>
+        <div id="hourly-list" class="grid grid-cols-6 gap-1"></div>
+      </div>
+      <div class="glass rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-1 h-4 bg-cyan-400 rounded-full"></div>
+            <span class="text-[10px] mono tracking-[0.3em] text-gray-400"
+              >7-DAY FORECAST</span
+            >
+          </div>
+        </div>
+        <div id="daily-list" class="space-y-1.5"></div>
+      </div>
+      <div class="glass rounded-2xl p-5">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-1 h-4 bg-cyan-400 rounded-full"></div>
+          <span class="text-[10px] mono tracking-[0.3em] text-gray-400"
+            >ENVIRONMENTAL DATA</span
+          >
+        </div>
+        <div class="mb-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs text-gray-400">Temperature Trend</span
+            ><span class="text-[10px] mono text-cyan-400" id="trend-status"
+              >—</span
+            >
+          </div>
+          <canvas
+            id="trend-chart"
+            width="700"
+            height="100"
+            class="w-full"
+            style="height: 50px"
+          ></canvas>
+        </div>
+        <div class="mb-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs text-gray-400">Precipitation Probability</span
+            ><span class="text-[10px] mono text-cyan-400" id="rain-prob"
+              >--%</span
+            >
+          </div>
+          <canvas
+            id="rain-chart"
+            width="700"
+            height="80"
+            class="w-full"
+            style="height: 40px"
+          ></canvas>
+        </div>
+        <div class="panel-divider"></div>
+        <div>
+          <div class="text-xs text-gray-400 mb-3">Solar Cycle</div>
+          <div class="flex items-center justify-between text-xs">
+            <div>
+              <div class="text-[9px] mono text-gray-500 tracking-wider">
+                SUNRISE
+              </div>
+              <div class="text-amber-400 mono text-sm" id="sunrise">--:--</div>
+            </div>
+            <div class="flex-1 mx-4 relative h-8">
+              <svg
+                viewBox="0 0 200 40"
+                class="w-full h-full"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M 0 35 Q 100 -10 200 35"
+                  stroke="rgba(255,157,74,0.3)"
+                  stroke-width="1"
+                  fill="none"
+                  stroke-dasharray="2 2"
+                />
+                <line
+                  x1="0"
+                  y1="35"
+                  x2="200"
+                  y2="35"
+                  stroke="rgba(255,255,255,0.1)"
+                  stroke-width="0.5"
+                />
+              </svg>
+              <div
+                class="absolute -top-1 w-3 h-3 bg-amber-400 rounded-full shadow-lg shadow-amber-400/50 transition-all duration-500"
+                id="sun-position"
+                style="left: 0%; transform: translateX(-50%)"
+              ></div>
+            </div>
+            <div>
+              <div class="text-[9px] mono text-gray-500 tracking-wider">
+                SUNSET
+              </div>
+              <div class="text-amber-400 mono text-sm" id="sunset">--:--</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bottom Data Ticker -->
+    <div
+      class="desktop-only fixed bottom-3 left-1/2 -translate-x-1/2 z-20 pointer-events-auto"
+      style="width: min(800px, 60vw)"
+    >
+      <div
+        class="glass rounded-full px-2 py-1.5 flex items-center gap-2 overflow-hidden"
+      >
+        <div
+          class="px-3 flex items-center gap-2 flex-shrink-0 border-r border-white/10"
+        >
+          <div class="live-dot"></div>
+          <span class="text-[9px] mono text-cyan-400 tracking-wider"
+            >DATA FEED</span
+          >
+        </div>
+        <div class="flex-1 overflow-hidden">
+          <div class="ticker-track text-[10px] mono text-gray-400">
+            <span class="px-4">SAT-01 LINK NOMINAL</span
+            ><span class="px-4 text-cyan-400">·</span>
+            <span class="px-4">GOES-16 WEST HEMISPHERE SCAN COMPLETE</span
+            ><span class="px-4 text-cyan-400">·</span>
+            <span class="px-4">METEOSAT-11 EUROPE SECTOR ACTIVE</span
+            ><span class="px-4 text-cyan-400">·</span>
+            <span class="px-4">HIMAWARI-8 PACIFIC REGION DATA STREAM</span
+            ><span class="px-4 text-cyan-400">·</span>
+            <span class="px-4">ATMOSPHERIC PRESSURE MODEL: GFS 0.25°</span
+            ><span class="px-4 text-cyan-400">·</span>
+            <span class="px-4">SAT-01 LINK NOMINAL</span
+            ><span class="px-4 text-cyan-400">·</span>
+            <span class="px-4">GOES-16 WEST HEMISPHERE SCAN COMPLETE</span
+            ><span class="px-4 text-cyan-400">·</span>
+            <span class="px-4">METEOSAT-11 EUROPE SECTOR ACTIVE</span
+            ><span class="px-4 text-cyan-400">·</span>
+            <span class="px-4">HIMAWARI-8 PACIFIC REGION DATA STREAM</span
+            ><span class="px-4 text-cyan-400">·</span>
+            <span class="px-4">ATMOSPHERIC PRESSURE MODEL: GFS 0.25°</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop Layer Controls -->
+    <div
+      class="desktop-only fixed bottom-16 z-20 pointer-events-auto"
+      style="right: 460px"
+    >
+      <div class="glass rounded-full p-1.5 flex items-center gap-1">
+        <button
+          data-layer="markers"
+          class="layer-btn active px-3 py-2 rounded-full text-[10px] mono tracking-wider transition-all border border-transparent"
+        >
+          STATIONS
+        </button>
+        <button
+          data-layer="grid"
+          class="layer-btn px-3 py-2 rounded-full text-[10px] mono tracking-wider transition-all border border-transparent"
+        >
+          GRID
+        </button>
+        <div class="w-px h-5 bg-white/10 mx-0.5"></div>
+        <button
+          id="rotate-toggle"
+          class="layer-btn px-3 py-2 rounded-full text-[10px] mono tracking-wider transition-all flex items-center gap-1.5 border border-transparent"
+        >
+          <svg
+            class="w-3 h-3"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+            /></svg
+          >ROTATE
+        </button>
+        <button
+          id="locate-btn"
+          class="layer-btn px-3 py-2 rounded-full text-[10px] mono tracking-wider transition-all flex items-center gap-1.5 border border-transparent"
+        >
+          <svg
+            class="w-3 h-3"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+            />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+            /></svg
+          >MY LOC
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile FABs -->
+    <div
+      class="mobile-only fixed top-16 right-3 z-30 pointer-events-auto flex flex-col gap-2"
+    >
+      <button
+        id="mobile-layers"
+        class="w-11 h-11 rounded-full glass flex items-center justify-center text-cyan-400"
+      >
+        <svg
+          class="w-5 h-5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+          />
+        </svg>
+      </button>
+      <button
+        id="mobile-locate"
+        class="w-11 h-11 rounded-full glass flex items-center justify-center text-cyan-400"
+      >
+        <svg
+          class="w-5 h-5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+          />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <div
+      class="mobile-only fixed bottom-4 left-1/2 -translate-x-1/2 z-30 pointer-events-auto"
+    >
+      <button
+        id="mobile-expand"
+        class="glass rounded-full px-5 py-3 flex items-center gap-3 text-white"
+      >
+        <svg
+          class="w-4 h-4 text-cyan-400"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 5l7 7-7 7"
+          />
+        </svg>
+        <span class="text-xs mono tracking-wider">VIEW INTELLIGENCE</span>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div
+      id="mobile-drawer"
+      class="mobile-only fixed inset-0 z-40 pointer-events-none"
+    >
+      <div
+        id="mobile-backdrop"
+        class="absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-300"
+      ></div>
+      <div
+        id="mobile-content"
+        class="absolute bottom-0 left-0 right-0 glass rounded-t-3xl p-4 max-h-[85vh] overflow-y-auto transform translate-y-full transition-transform duration-300 ease-out"
+      >
+        <div class="drawer-handle mb-3"></div>
+        <div id="mobile-weather-content"></div>
+      </div>
+    </div>
+
+    <!-- Mobile Layers Panel -->
+    <div
+      id="mobile-layers-panel"
+      class="mobile-only fixed top-28 right-3 z-40 glass rounded-2xl p-3 hidden w-44"
+    >
+      <div class="text-[9px] mono text-gray-500 tracking-wider mb-2">
+        DATA LAYERS
+      </div>
+      <div class="space-y-1">
+        <button
+          data-layer="markers"
+          class="layer-btn-mobile active w-full text-left px-3 py-2 rounded-lg text-xs mono border border-transparent"
+        >
+          STATIONS
+        </button>
+        <button
+          data-layer="grid"
+          class="layer-btn-mobile w-full text-left px-3 py-2 rounded-lg text-xs mono border border-transparent"
+        >
+          GRID
+        </button>
+      </div>
+      <div class="panel-divider"></div>
+      <button
+        id="mobile-rotate"
+        class="layer-btn-mobile w-full text-left px-3 py-2 rounded-lg text-xs mono border border-transparent"
+      >
+        AUTO-ROTATE
+      </button>
+    </div>
+
+    <!-- Toast -->
+    <div
+      id="toast"
+      class="fixed top-20 left-1/2 -translate-x-1/2 z-50 glass rounded-full px-5 py-2.5 text-sm text-white opacity-0 transition-opacity duration-300 pointer-events-none whitespace-nowrap"
+    ></div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
